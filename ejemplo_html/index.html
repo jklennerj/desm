@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceros de una función cuadrática</title>
+
+<style>
+
+:root{color-scheme:light;--navy:#172f3b;--teal:#137d78;--soft:#dcebe7;--line:#ccdad7;--paper:#f7f8f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 system-ui,sans-serif;border-top:6px solid var(--teal)}
+main{max-width:900px;margin:0 auto;padding:30px 20px 40px}
+h1{font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.15;margin:0 0 8px}
+h2{font-size:1.15rem;margin:0 0 8px}
+p{margin:0 0 12px}
+.lead{color:#37555a}
+.panel{padding:18px;background:white;border:1px solid var(--line);border-radius:10px;margin-top:16px}
+.control{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:180px;max-width:430px;cursor:pointer}
+output{font-weight:700;min-width:3.5rem}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:0.45rem;text-align:center}
+th{background:var(--soft)}
+.scroller{overflow-x:auto}
+ol{padding-left:1.4rem;margin:8px 0 0}
+li{margin:.6rem 0}
+.math{font-size:1.32rem;font-weight:600}
+.note{font-size:.92rem;color:#37555a;margin-top:12px}
+#jxgbox{width:100%;height:clamp(300px,55vw,460px);margin:14px 0 0;border:1px solid var(--line);border-radius:6px;background:#fff}
+button{font:inherit;padding:7px 13px;background:var(--teal);color:white;border:0;border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid #137d78;outline-offset:3px}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Ceros de una función cuadrática</h1>
+<p class="lead">Explora cómo el parámetro c modifica los ceros reales de una función de la familia f<sub>c</sub>(x) = x² + c.</p>
+</header>
+<section class="panel" aria-labelledby="antes">
+<h2 id="antes">1. Predice antes de explorar</h2>
+<p>Sin mover el deslizador, anota cuántos ceros reales crees que tendrá la función para c = −4, c = 0 y c = 4.</p>
+</section>
+<section class="panel" aria-labelledby="explora">
+<h2 id="explora">2. Explora</h2>
+<p class="math" id="formula" aria-live="polite">f<sub>c</sub>(x) = x² − 4</p>
+<div class="control">
+<label for="parametro"><strong>Parámetro c</strong></label>
+<!-- Adaptación docente: cambia min, max y step para explorar otros valores. -->
+<input type="range" id="parametro" min="-4" max="4" step="1" value="-4">
+<output id="valor" for="parametro">c = −4</output>
+<button type="button" id="reiniciar">Reiniciar</button>
+</div>
+<p class="note">Observa los valores calculados de f en los puntos enteros de la tabla. La tabla no enumera todos los valores reales de x.</p>
+<div class="scroller"><table aria-label="Tabla de valores de la función"><thead><tr><th scope="row">x</th><th scope="col">-3</th><th scope="col">-2</th><th scope="col">-1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">f(x)</th><td data-x="-3">5</td><td data-x="-2">0</td><td data-x="-1">-3</td><td data-x="0">-4</td><td data-x="1">-3</td><td data-x="2">0</td><td data-x="3">5</td></tr></tbody></table></div>
+</section>
+<section class="panel" aria-labelledby="justifica">
+<h2 id="justifica">3. Registra y justifica</h2>
+<ol>
+<li>Compara tus predicciones con lo observado para c = −4, 0 y 4. Registra el número de ceros de cada caso.</li>
+<li>Explora c = −2. ¿Cómo puedes encontrar ceros que no sean números enteros? ¿Qué limitación tiene la tabla?</li>
+<li>Conjetura: ¿qué relación hay entre el signo de c y el número de ceros reales?</li>
+<li>Justifica algebraicamente tu conjetura usando x² = −c y relaciona las soluciones con los cortes de la gráfica con el eje x.</li>
+</ol>
+<p class="note">Registra tus respuestas en tu cuaderno o en la tarea indicada por tu profesor. Este recurso no envía ni guarda calificaciones.</p>
+</section>
+</main>
+<script>
+'use strict';
+const slider = document.getElementById('parametro');
+const value = document.getElementById('valor');
+const formula = document.getElementById('formula');
+const pretty = n => String(n).replace('-', '−');
+const f = (x,c) => x*x+c;
+const cells = document.querySelectorAll('td[data-x]');
+function render() {
+  const c = Number(slider.value);
+  value.textContent = 'c = '+pretty(c);
+  const term = c===0 ? '' : c<0 ? ' − '+Math.abs(c) : ' + '+c;
+  formula.innerHTML = 'f<sub>c</sub>(x) = x²'+term;
+  cells.forEach(cell => { cell.textContent=pretty(f(Number(cell.dataset.x),c)); });
+}
+slider.addEventListener('input',render);
+document.getElementById('reiniciar').addEventListener('click',()=>{
+  slider.value = slider.defaultValue;
+  render();
+});
+render();
+</script>
+</body>
+</html>
